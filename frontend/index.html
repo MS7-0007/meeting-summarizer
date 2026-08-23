@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meeting Summarizer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Meeting Summarizer</h1>
+    <p class="subtitle">Upload a meeting recording to get a transcript, summary, and action items.</p>
+
+    <div class="upload-box" id="dropZone">
+      <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.mp4,.webm" hidden />
+      <p id="fileLabel">Click to choose an audio file (mp3, wav, m4a)</p>
+      <button id="chooseBtn">Choose File</button>
+    </div>
+
+    <button id="summarizeBtn" disabled>Transcribe &amp; Summarize</button>
+
+    <div id="status" class="status"></div>
+
+    <div id="results" class="results hidden">
+      <div class="result-block">
+        <h2>Summary &amp; Action Items</h2>
+        <div id="summaryOutput" class="output"></div>
+      </div>
+      <div class="result-block">
+        <h2>Full Transcript</h2>
+        <div id="transcriptOutput" class="output"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
