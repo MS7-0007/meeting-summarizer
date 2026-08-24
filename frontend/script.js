@@ -8,6 +8,7 @@ const statusEl = document.getElementById("status");
 const resultsEl = document.getElementById("results");
 const summaryOutput = document.getElementById("summaryOutput");
 const transcriptOutput = document.getElementById("transcriptOutput");
+const dropZone = document.getElementById("dropZone");
 
 let selectedFile = null;
 
@@ -20,6 +21,27 @@ audioInput.addEventListener("change", () => {
     summarizeBtn.disabled = false;
   }
 });
+
+if (dropZone) {
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.classList.add("dragover");
+  });
+
+  dropZone.addEventListener("dragleave", () => {
+    dropZone.classList.remove("dragover");
+  });
+
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files.length > 0) {
+      selectedFile = e.dataTransfer.files[0];
+      fileLabel.textContent = `Selected: ${selectedFile.name}`;
+      summarizeBtn.disabled = false;
+    }
+  });
+}
 
 summarizeBtn.addEventListener("click", async () => {
   if (!selectedFile) return;
